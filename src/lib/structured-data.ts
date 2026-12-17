@@ -69,3 +69,46 @@ export function courseSchema(input: { name: string; description: string; path: s
     provider: { "@type": "Organization", name: siteConfig.name, sameAs: siteConfig.url },
   };
 }
+
+export function productSchema(input: {
+  name: string;
+  description: string;
+  category: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: input.name,
+    description: input.description,
+    category: input.category,
+    url: `${siteConfig.url}${input.path}`,
+    brand: { "@type": "Brand", name: siteConfig.name },
+  };
+}
+
+export function jobPostingSchema(input: {
+  title: string;
+  description: string;
+  department: string;
+  location: string;
+  employmentType: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: input.title,
+    description: input.description,
+    employmentType: input.employmentType.toUpperCase().replaceAll("-", "_"),
+    hiringOrganization: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      sameAs: siteConfig.url,
+    },
+    industry: input.department,
+    jobLocation: {
+      "@type": "Place",
+      address: { "@type": "PostalAddress", addressLocality: input.location },
+    },
+  };
+}
